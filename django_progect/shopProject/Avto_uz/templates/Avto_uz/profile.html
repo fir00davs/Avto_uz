@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+
+{% block main %}
+
+<div class="car_div d-flex justify-content-center col-12 py-5 ">
+
+    <div class="col-10">
+
+        <div class="d-flex  profile_info text-light">
+
+            <div class="profile_photo text-light">
+                <h3 class="profile-username">{{ profile.user.username }}</h3>
+                <img src="{{ profile.get_photo }}" alt="{{ profile.user.username }}" height="200" width="200" class="rounded-circle profile-photo-img">
+            </div>
+
+            <div class="text-light mx-5 profile-detail profile-change-card">
+
+                <div class="info d-flex flex-column mt-4 profile-info-list">
+
+                    <p class="profile-field">Имя: {{ profile.user.first_name }}</p>
+                    <p class="profile-field">Фамилия: {{ profile.user.last_name }}</p>
+                    <p class="profile-field">Почта: {{ profile.user.email }}</p>
+                    <p class="profile-field">Количество коментарии: {{ profile.count_comment }}</p>
+                    <p class="profile-field">Дата регистрации: {{ profile.user.date_joined }}</p>
+                    <p class="profile-field">Последнее посещение: {{ profile.user.last_login }}</p>
+                    <p class="profile-field">О себе: {% if profile.about %}{{ profile.about }} {% endif %}</p>
+                    <p class="profile-field">Место нахождение: {% if profile.location %}{{ profile.location }} {% endif %}</p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+        <div class="change_profile my-5 p-3">
+
+            <p>
+                <button class="btn btn-dark" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                    Читать комментарий продавца
+                </button>
+            </p>
+            <div class="collapse" id="collapseExample">
+                <div class="p-3 text-light account_form">
+                    <form action="{% url 'edit' %}" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ account_form.as_p }}
+                        {{ profile_form.as_p }}
+
+                        <button class="btn btn-dark" type="submit">изменить</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock main %}
+
+
+
+
+
+
+
+
+

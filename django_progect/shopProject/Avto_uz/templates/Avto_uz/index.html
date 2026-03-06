@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block main %}
+
+
+<div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        {% if categories %}
+            {% for category in categories %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %}"> <!-- Добавляет каждой картинке active по очериде-->
+                {% if category.banner %}
+                <img src="{{ category.banner.url }}" class="d-block w-100" height="550px" alt="{{ category.title }}">
+                {% else %}
+                <img src="/static/images/default-banner.webp" class="d-block w-100" height="550px" alt="{{ category.title }}">
+                {% endif %}
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="carousel-item active">
+                <img src="/static/images/default-banner.jpg" class="d-block w-100" height="550px" alt="Категория автомобилей">
+            </div>
+        {% endif %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying"
+            data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Предыдущий</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying"
+            data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Следующий</span>
+    </button>
+</div>
+
+
+<div class="d-flex justify-content-center col-12 py-5">
+
+    <div class="col-11">
+
+        <div class="" id="card-grid">
+            {% for car in cars %}
+            {% include 'Avto_uz/components/_card.html' %}
+
+            {% endfor %}
+        </div>
+
+    </div>
+
+
+</div>
+
+{% endblock main %}
+
+
+

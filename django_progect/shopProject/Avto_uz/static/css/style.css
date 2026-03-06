@@ -1,0 +1,693 @@
+body {
+    background: black;
+}
+.navbar{
+    background-color: rgba(255, 255, 255, 0.05);
+}
+.dropdown-menu{
+    background-color: #0d0d0d;
+}
+.dropdown-item:hover{
+    background: #198754;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* Стили для списка категорий */
+.categories-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    background: #0d0d0d;
+    padding: 10px;
+    border-radius: 12px;
+    width: 300px;
+}
+
+.categories-list a {
+    text-align: center;
+    background: #0d0d0d;
+    color: #ddd;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 8px;
+    transition: .3s;
+    border: 1px solid #666666
+}
+
+.categories-list a:hover {
+    background: #198754;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* Стили для страницы детального просмотра */
+.car_div {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+.car-name {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1)
+}
+
+.car-name h4 {
+    color: #198754;
+    margin: 0;
+    font-size: 24px;
+}.car-name h3 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.car_info {
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.car-detail {
+    font-size: larger;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    min-width: 300px;
+}
+
+.car-detail h4 {
+    color: #198754;
+    margin-bottom: 20px;
+}
+
+.car-detail p {
+    margin-bottom: 10px;
+    color: #ddd;
+}
+
+.car_photo {
+    flex-grow: 1;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.car_photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.car_photo img:hover {
+    transform: scale(1.02);
+}
+
+.description {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1)
+}
+
+.description .btn-dark {
+    background: #1c1c1c;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.3s;
+}
+
+.description .btn-dark:hover {
+    background: #198754;
+    border-color: #198754;
+}
+
+.trailer {
+    margin: 50px 0;
+}
+
+.trailer h4 {
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: #198754;
+}
+
+.trailer iframe {
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.same_cars h4 {
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: #198754;
+}
+.card{
+    background-color: rgb(13 13 13);
+    border: 1px solid rgba(255, 255, 255, 0.1)
+}
+.card-title{
+    color: #198754;
+}
+
+/* Стили для кнопки оформления */
+.btn_by {
+    padding: 15px 40px;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn_by:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+/*Адаптивка*/
+@media (max-width: 768px) {
+    .carousel-item {
+        height: 320px; 
+    }
+
+    .carousel-item img {
+        height: 320px;
+        object-fit: cover;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 40px;
+        height: 40px;
+    }
+
+    .car_div {
+        padding: 0 12px;
+    }
+
+    .car-name {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .car-name h3 {
+        font-size: 18px;
+    }
+
+    .car_info {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .car-detail {
+        min-width: unset;
+        width: 100%;
+    }
+
+    .car_photo img {
+        height: auto;
+        max-height: 380px;
+    }
+
+    .trailer iframe {
+        width: 100%;
+        height: 260px;
+    }
+
+    .same_cars .row > * {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-item {
+        height: 220px;
+    }
+
+    .carousel-item img {
+        height: 220px;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 36px;
+        height: 36px;
+    }
+
+    .car-name h3 {
+        font-size: 16px;
+    }
+
+    .car-detail {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .btn_by {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .categories-list {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    .car_div, .description, .same_cars {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+}
+/* Стили контактов продавца */
+
+.seller-header-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 20px 0px;
+}
+
+.seller-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 20px 30px;
+  gap: 30px;
+}
+
+/* Левая часть: информация о продавце */
+.seller-header-left {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.seller-header-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.2;
+}
+
+.seller-header-subtitle {
+  font-size: 20px;
+  color: #198754;
+  font-weight: 700;
+}
+
+/* Центральная часть: кнопки контактов */
+.seller-header-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.contact-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ddd;
+  border: 2px solid #ddd;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.contact-btn:hover {
+  border-color: #666;
+  background: #f9f9f9;
+  transform: scale(1.05);
+}
+
+.contact-btn.call-btn {
+  background: #198754;
+  border-color: #198754;
+}
+
+.contact-btn.call-btn:hover {
+  background: #14784a;
+  border-color: #14784a;
+}
+
+.contact-btn-icon {
+  width: 20px;
+  height: 20px;
+  color: #666;
+}
+
+.contact-btn.call-btn .contact-btn-icon {
+  color: white;
+}
+
+.callback-text {
+  font-size: 14px;
+  color: #9E9E9E;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Правая часть: телефон и время работы */
+.seller-header-right {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.seller-phone {
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+}
+
+.seller-hours {
+  font-size: 13px;
+  color: #9e9e9e;
+}
+
+/* Адаптивность для планшетов */
+@media (max-width: 992px) {
+  .seller-header {
+    padding: 15px 20px;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .seller-header-left {
+    flex: 1 1 auto;
+    min-width: 200px;
+  }
+
+  .seller-header-center {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+  }
+
+  .seller-header-right {
+    flex: 1 1 100%;
+    align-items: flex-start;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 15px;
+    margin-top: 15px;
+  }
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 576px) {
+  .seller-header {
+    flex-direction: column;
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .seller-header-left {
+    width: 100%;
+    text-align: center;
+  }
+
+  .seller-header-title {
+    font-size: 16px;
+  }
+
+  .seller-header-subtitle {
+    font-size: 12px;
+  }
+
+  .seller-header-center {
+    width: 100%;
+    justify-content: center;
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .callback-text {
+    display: none;
+  }
+
+  .seller-header-right {
+    width: 100%;
+    border: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+    align-items: center;
+  }
+
+  .seller-phone {
+    font-size: 16px;
+  }
+
+  .seller-hours {
+    font-size: 12px;
+  }
+}
+
+#card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+
+
+
+
+#card-grid-item > .card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+
+@media (max-width: 1100px) {
+  #card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+@media (max-width: 768px) {
+  #card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+
+@media (max-width: 480px) {
+  #card-grid {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  #card-grid-item > .card {
+    padding: 10px;
+  }
+}
+
+
+.comment{
+  border: 1px solid white;
+}
+
+.account_form{
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.account_form form{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #e6e6e6;
+}
+
+.account_form label{
+  color: #cfcfcf;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+
+.account_form .form-control {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 6px;
+  outline: none;
+  box-shadow: none;
+}
+
+
+
+.account_form input:focus,
+.account_form textarea:focus,
+.account_form select:focus {
+  border-color: rgba(25,135,84,0.9);
+  box-shadow: 0 0 0 3px rgba(25,135,84,0.06);
+}
+
+.account_form textarea{
+  min-height: 120px;
+  resize: vertical;
+}
+
+.account_form .form-row{
+  display: flex;
+  gap: 12px;
+}
+
+.account_form .form-row .form-control{
+  flex: 1 1 0;
+}
+
+.account_form .btn-dark{
+  background: #0d0d0d;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 6px;
+  transition: background 0.2s ease, transform 0.12s ease;
+  align-self: flex-start;
+}
+
+.account_form .btn-dark:hover{
+  background: #198754;
+  border-color: #198754;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px){
+  .account_form{
+    padding: 14px;
+  }
+
+  .account_form .form-row{
+    flex-direction: column;
+  }
+
+  .account_form .btn-dark{
+    width: 100%;
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 480px){
+  .account_form{
+    padding: 10px;
+  }
+
+  .account_form label{
+    font-size: 13px;
+  }
+
+  .account_form textarea{
+    min-height: 100px;
+  }
+}
+
+/* Стили для профиля пользователя */
+.profile_info{
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.profile-photo-img{
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border: 3px solid rgba(25,135,84,0.15);
+}
+
+.profile-username{
+  margin: 0 0 10px 0;
+  font-size: 22px;
+  color: #fff;
+}
+
+.profile-info-list{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-field{
+  color: #dcdcdc;
+  font-size: 15px;
+  margin: 0;
+}
+
+.profile-change-card{
+  padding: 12px;
+  border-radius: 8px;
+}
+
+/* Адаптивка профиля */
+@media (max-width: 768px){
+  .profile_info{
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .profile-detail{
+    margin: 0;
+    width: 100%;
+  }
+
+  .profile-photo-img{
+    width: 160px;
+    height: 160px;
+  }
+}
+
+@media (max-width: 480px){
+  .profile-photo-img{
+    width: 120px;
+    height: 120px;
+  }
+
+  .profile-username{
+    font-size: 18px;
+    text-align: center;
+  }
+}
+
+.accordion-button{
+background-color: rgb(13 13 13) !important;
+}
+.accordion-button:not(.collapsed) {
+    background-color: rgb(13 13 13) !important;
+    color: white;
+}
+
+.accordion-button:hover {
+    background-color: rgb(8 8 8) !important;
+    color: #198754;
+}
+
+.accordion-body{
+    background-color: rgb(13 13 13) !important;
+}

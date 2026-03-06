@@ -1,0 +1,24 @@
+
+
+
+<div class="col">
+    <div class="card h-100 text-light ">
+        <a href="{{ car.get_absolute_url }}">
+            <img src="{{ car.photo.url }}" class="rounded" alt="" height="200" width="100%">
+        </a>
+        <div class="card-body">
+            <a href="{{ car.get_absolute_url }}" style="text-decoration: none">
+                <h5 class="card-title ">{{ car.price }}$</h5>
+                <p class="card-text text-light">{{ car.title }}</p>
+                <small class="card-title">{{ car.released }}</small>
+            </a>
+
+        </div>
+
+        <div class="d-flex justify-content-between p-3">
+            <small class="text-light"><i class="bi bi-eye"></i> : {{ car.count_views }}</small>
+            <small class="text-light"><i class="bi bi-chat-dots"></i> : {{ car.count_comment }}</small>
+        </div>
+
+    </div>
+</div>

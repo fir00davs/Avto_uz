@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block main %}
+
+
+<div class="d-flex justify-content-center"style="margin-top : 100px;">
+
+    <div class="col-5">
+        <div class="card text-light bg-dark border-light p-3">
+            <h4 class="text-center">{{ title }}</h4>
+
+            <div class="card-body">
+                <form action="{% url 'login' %}" method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-success w-100">Войти</button>
+                    <hr>
+                    <small>Нет аккаунта ?</small>
+                    <a href="{% url 'register' %}" class="btn btn-primary w-100 mt-2">Регистрация</a>
+                </form>
+            </div>
+
+
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+{% endblock main %}
